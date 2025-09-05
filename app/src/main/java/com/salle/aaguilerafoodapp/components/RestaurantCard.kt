@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -32,17 +33,18 @@ fun RestaurantCard(
     ) {
         Card(
             shape = RoundedCornerShape(12.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.size(100.dp) // Tamaño de la tarjeta del restaurante
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+            modifier = Modifier.size(100.dp)
         ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
                 AsyncImage(
-                    model = restaurant.imageUrl,
+                    model = restaurant.image,
                     contentDescription = restaurant.name,
-                    contentScale = ContentScale.Fit, // Ajusta la imagen dentro del recuadro
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -54,13 +56,5 @@ fun RestaurantCard(
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface
         )
-    }
-}
-
-@Preview
-@Composable
-fun RestaurantCardPreview() {
-    AAguileraFoodAppTheme {
-        RestaurantCard(restaurant = Restaurant("Burger King", "https://i.imgur.com/lM5zD1L.png")) // Usé una imagen de ejemplo
     }
 }
