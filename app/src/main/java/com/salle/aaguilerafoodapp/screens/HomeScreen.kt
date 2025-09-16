@@ -27,24 +27,27 @@ import com.salle.aaguilerafoodapp.ui.theme.AAguileraFoodAppTheme
 fun HomeScreen() {
 
     val categories = listOf(
-        Category("Comida Rapida", com.salle.aaguilerafoodapp.R.drawable.fastfood),
-        Category("China", com.salle.aaguilerafoodapp.R.drawable.chinese),
-        Category("Italiana", com.salle.aaguilerafoodapp.R.drawable.italian),
-        Category("Mexicana", com.salle.aaguilerafoodapp.R.drawable.mexican),
+        Category("Comida Rapida", "https://drive.google.com/file/d/1O1BnMNWw7bMyo6d8vW9UwfBRvkZuQZyP/view?usp=sharing"),
+        Category("China", "https://drive.google.com/file/d/1fr16kNc1jv3RZUxOaVHTWgai1NPMTDW9/view?usp=sharing"),
+        Category("Italiana", "https://drive.google.com/file/d/1Zu-_3nSI53P7tTcWse9mh6OT5LC_Hxe5/view?usp=sharing"),
+        Category("Mexicana", "https://drive.google.com/file/d/1yETucUjPr345Tdj2WxSTNavIVPRK8qDb/view?usp=sharing"),
+        Category("Japonesa", "https://drive.google.com/file/d/1vaie69zyC6diIuT4z00GW9_NG5j-6im7/view?usp=sharing")
     )
 
     val restaurants = listOf(
-        Restaurant("Burger King", com.salle.aaguilerafoodapp.R.drawable.burgerking),
-        Restaurant("McDonald\'s", com.salle.aaguilerafoodapp.R.drawable.mcdonalds),
-        Restaurant("KFC", com.salle.aaguilerafoodapp.R.drawable.kfc)
+        Restaurant("Burger King", "https://drive.google.com/file/d/1QDcbZXL4pRLsUaJX6V77IQsTEwvsCh0u/view?usp=sharing"),
+        Restaurant("McDonald\'s", "https://drive.google.com/file/d/1RoCDCBc6EkJ7uk3VByIDJWrjbsEWStO7/view?usp=sharing"),
+        Restaurant("KFC", "https://drive.google.com/file/d/1T3uJASpDvpBYCNLX2fEpyosWIp_V2bqF/view?usp=sharing"),
+        Restaurant("Pizza Hut", "https://drive.google.com/file/d/1FYluq3u1_gYTkTbnk231ouyPYUVjz9f2/view?usp=sharing"),
+        Restaurant("Taco Bell", "https://drive.google.com/file/d/1__1n4ajUNtTjVerhlvxhY6J0t6FerdND/view?usp=sharing")
     )
 
     val foodItems = listOf(
-        FoodItem("Whopper", 4.5, 99.8, com.salle.aaguilerafoodapp.R.drawable.whopper),
-        FoodItem("Chicken Fries", 4.3, 59.8, com.salle.aaguilerafoodapp.R.drawable.chickenfries),
-        FoodItem("Big Mac", 4.6, 79.8, com.salle.aaguilerafoodapp.R.drawable.bigmac),
-        FoodItem("McFlurry", 4.7, 49.8, com.salle.aaguilerafoodapp.R.drawable.mcflurry),
-        FoodItem("Tacos", 5.0, 15.0, com.salle.aaguilerafoodapp.R.drawable.tacos)
+        FoodItem("Whopper", 4.5, 99.8, "https://drive.google.com/file/d/1YA_mhpFXIFD0WCfyGzDmKzRmI1IOCqEd/view?usp=sharing"),
+        FoodItem("Chicken Fries", 4.3, 59.8, "https://drive.google.com/file/d/1hgT4gnvfvixNvOFmQzrPqOtR02X4Tthd/view?usp=sharing"),
+        FoodItem("Big Mac", 4.6, 79.8, "https://drive.google.com/file/d/1IjSj-zN33gddrruNaSt_rPoeO0smFZRp/view?usp=sharing"),
+        FoodItem("McFlurry", 4.7, 49.8, "https://drive.google.com/file/d/1lO9-AB3xnMWQBdudjYKjw7yuzpnF3KK3/view?usp=sharing"),
+        FoodItem("Tacos", 5.0, 15.0, "https://drive.google.com/file/d/1_bhDuUcsT3wwVkHAf7Z1dIwoH6069MKx/view?usp=sharing")
     )
 
     Column(
@@ -86,12 +89,11 @@ fun HomeScreen() {
         Text(
             text = "Nuestras categorías",
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(horizontal = 16.dp) // Add horizontal padding here
+            modifier = Modifier.padding(horizontal = 16.dp) 
         )
-        // ContentPadding for LazyRow can be used if cards themselves should not touch the screen edge
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp) // Add padding for items within LazyRow
+            contentPadding = PaddingValues(horizontal = 16.dp)
         ) {
             items(categories) { category ->
                 CategoryCard(category = category)
@@ -103,11 +105,11 @@ fun HomeScreen() {
         Text(
             text = "Busca los mejores restaurantes",
             style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(horizontal = 16.dp) // Add horizontal padding here
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp) // Add padding for items within LazyRow
+            contentPadding = PaddingValues(horizontal = 16.dp)
         ) {
             items(restaurants) { restaurant ->
                 RestaurantCard(restaurant = restaurant)
@@ -119,13 +121,13 @@ fun HomeScreen() {
         Text(
             text = "Nuestras mejores comidas",
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(horizontal = 16.dp) // Add horizontal padding here
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
-        Spacer(Modifier.height(8.dp)) // Space after the title
+        Spacer(Modifier.height(8.dp))
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 16.dp) // Add horizontal padding for this Column
+                .padding(horizontal = 16.dp) 
                 .verticalScroll(rememberScrollState())
         ) {
             foodItems.chunked(2).forEach { rowItems ->
